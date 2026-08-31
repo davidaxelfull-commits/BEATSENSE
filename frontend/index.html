@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Frontend académico de SONART BeatSense para analizar la participación visual del público.">
+  <title>SONART BeatSense</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Encabezado institucional del prototipo académico. -->
+  <header class="site-header">
+    <div class="container brand">
+      <img class="brand__logo" src="../logo_sonart.jpg" alt="Logo de SONART Eventos">
+      <div>
+        <p class="eyebrow">SONART Eventos</p>
+        <h1>SONART <span>BeatSense</span></h1>
+        <p class="subtitle">Analizador inteligente de participación del público</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card form-card" aria-labelledby="analysis-title">
+      <div class="section-heading">
+        <p class="step">Nuevo análisis</p>
+        <h2 id="analysis-title">Datos del bloque musical</h2>
+        <p>Registra el contexto del evento y selecciona cuatro fotografías consecutivas.</p>
+      </div>
+
+      <form id="analysis-form" novalidate>
+        <div class="fields-grid">
+          <label class="field">
+            <span>Nombre del evento</span>
+            <input type="text" name="eventName" placeholder="Ej. Noche SONART" required>
+          </label>
+
+          <label class="field">
+            <span>Tipo de evento</span>
+            <select name="eventType" required>
+              <option value="" selected disabled>Selecciona una opción</option>
+              <option>Fiesta social</option>
+              <option>Concierto</option>
+              <option>Evento corporativo</option>
+              <option>Festival</option>
+              <option>Otro</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Género musical</span>
+            <input type="text" name="musicGenre" placeholder="Ej. Salsa" required>
+          </label>
+
+          <label class="field">
+            <span>Artista o DJ</span>
+            <input type="text" name="artist" placeholder="Ej. DJ SONART" required>
+          </label>
+
+          <label class="field">
+            <span>Hora del bloque musical</span>
+            <input type="time" name="blockTime" required>
+          </label>
+
+          <label class="field">
+            <span>Asistentes totales declarados</span>
+            <input type="number" name="attendees" min="1" step="1" placeholder="Ej. 100" required>
+          </label>
+        </div>
+
+        <!-- La carga se limita en JavaScript a exactamente cuatro fotografías. -->
+        <div class="upload-panel">
+          <div>
+            <h3>Fotografías del bloque</h3>
+            <p>Selecciona exactamente 4 archivos JPG, JPEG o PNG.</p>
+          </div>
+          <label class="upload-button" for="photos">Seleccionar fotografías</label>
+          <input id="photos" name="photos" type="file" accept="image/jpeg,image/png" multiple required>
+          <p id="photo-status" class="photo-status" aria-live="polite">0 de 4 fotografías seleccionadas</p>
+          <div id="preview-grid" class="preview-grid" aria-label="Vista previa de fotografías">
+            <div class="preview-slot"><span>Foto 1</span></div>
+            <div class="preview-slot"><span>Foto 2</span></div>
+            <div class="preview-slot"><span>Foto 3</span></div>
+            <div class="preview-slot"><span>Foto 4</span></div>
+          </div>
+        </div>
+
+        <button class="primary-button" type="submit">Analizar participación</button>
+      </form>
+    </section>
+
+    <aside class="side-column">
+      <section class="card result-card" aria-labelledby="result-title">
+        <div class="section-heading compact">
+          <p class="step">Salida</p>
+          <h2 id="result-title">Resultado del agente</h2>
+        </div>
+        <div id="agent-result" class="empty-state" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <p>Aún no se ha solicitado un análisis.</p>
+        </div>
+      </section>
+
+      <section class="card history-card" aria-labelledby="history-title">
+        <div class="section-heading compact">
+          <p class="step">Registro</p>
+          <h2 id="history-title">Historial de análisis</h2>
+        </div>
+        <div class="empty-state">
+          <p>Los análisis realizados aparecerán aquí cuando la API esté disponible.</p>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="container">Prototipo académico · SONART BeatSense</div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
